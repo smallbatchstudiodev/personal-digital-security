@@ -1,0 +1,100 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<aside class="pds-legal-banner" aria-label="Legal disclaimer">
+  <strong>Educational Self-Help Guide — No Warranties:</strong>
+  This site is provided &ldquo;as is&rdquo; for general informational purposes only.
+  No guarantees or claims of fitness for any purpose are made. Security settings
+  and threats change over time—always do your own research and verify current
+  instructions with your service providers.
+  <a href={`${base}/disclaimer/`}>Read full legal disclaimer &rarr;</a>
+</aside>
+
+<Default><slot /></Default>
+
+<script>
+  async function renderMermaidDiagrams() {
+    const codeBlocks = document.querySelectorAll<HTMLPreElement>(
+      'pre[data-language="mermaid"]'
+    );
+    if (codeBlocks.length === 0) return;
+
+    const targets: Array<{ el: HTMLPreElement; source: string }> = [];
+
+    for (const pre of codeBlocks) {
+      const lines = pre.querySelectorAll('.ec-line .code');
+      const source =
+        lines.length > 0
+          ? Array.from(lines)
+              .map((line) => line.textContent ?? '')
+              .join('\n')
+              .trim()
+          : (pre.textContent ?? '').trim();
+
+      if (!source) continue;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'mermaid-wrapper';
+      wrapper.setAttribute('role', 'img');
+      wrapper.setAttribute('aria-label', 'Concept diagram');
+
+      const mermaidPre = document.createElement('pre');
+      mermaidPre.className = 'mermaid';
+      mermaidPre.textContent = source;
+      wrapper.appendChild(mermaidPre);
+
+      const container = pre.closest('.expressive-code') ?? pre;
+      container.replaceWith(wrapper);
+      targets.push({ el: mermaidPre, source });
+    }
+
+    if (targets.length === 0) return;
+
+    const { default: mermaid } = await import('mermaid');
+
+    const getTheme = () =>
+      document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral';
+
+    const renderAll = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: getTheme(),
+        securityLevel: 'strict',
+        flowchart: {
+          htmlLabels: true,
+          padding: 16,
+          nodeSpacing: 40,
+          rankSpacing: 50,
+        },
+      });
+
+      for (const item of targets) {
+        item.el.removeAttribute('data-processed');
+        item.el.textContent = item.source;
+      }
+
+      await mermaid.run({ nodes: targets.map((item) => item.el) });
+    };
+
+    await renderAll();
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.attributeName === 'data-theme') {
+          void renderAll();
+          break;
+        }
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+
+  void renderMermaidDiagrams();
+</script>

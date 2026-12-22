@@ -1,0 +1,106 @@
+---
+title: Personal Digital Security Guide
+description: A plain-language, layered self-help guide to securing your personal accounts and devices.
+template: splash
+hero:
+  tagline: Practical, step-by-step checklists to secure your accounts and devices—without drowning in jargon.
+  image:
+    light: ../../assets/hero-roadmap-light.svg
+    dark: ../../assets/hero-roadmap-dark.svg
+    alt: Practical 3-step plan — Authenticator App, Password Vault, and Accounts & Devices
+  actions:
+    - text: Start Securing Now (Layer 1)
+      link: /guides/start-here/
+      icon: right-arrow
+      variant: primary
+    - text: Understand the Concepts
+      link: /concepts/why-passwords-arent-enough/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+:::note[Important Notice]
+This site is a free, educational self-help resource provided **"as is"** with **no guarantees or claims of fitness for any purpose**. You are responsible for doing your own research and verifying steps with your service providers. [Read the full Legal Disclaimer](./disclaimer/).
+:::
+
+## How This Guide Is Organized
+
+We separate **what to do** from **how it works** so you can lock down your most important accounts right away, then read deeper whenever you're curious.
+
+<CardGrid>
+  <Card title="Layer 1: Essentials" icon="approve-check">
+    Focused, action-first checklists with brief one-line notes explaining why each step matters. Start here to get protected fast.
+  </Card>
+  <Card title="Layer 2: Optional Hardening" icon="setting">
+    Extra privacy and security tweaks tagged as optional—meant to be saved for later after you finish Layer 1.
+  </Card>
+  <Card title="Understand the Concepts" icon="open-book">
+    Plain-English explanations, visual diagrams, and links to official vendor guides and trusted security organizations.
+  </Card>
+</CardGrid>
+
+## Quick Start: Follow in Order
+
+Start with steps **1–3**, then pick **only the accounts and devices you actually use** (for example, iPhone + Windows PC) and skip the rest. *Tip: Working through this guide on a computer with your phone beside you is easiest.*
+
+<CardGrid>
+  <LinkCard
+    title="1. Start Here"
+    description="1-minute overview of the game plan and what to grab before you begin."
+    href="./guides/start-here/"
+  />
+  <LinkCard
+    title="2. Install an Authenticator App"
+    description="Pick a free mainstream authenticator app for your phone (2–5 min)."
+    href="./concepts/authenticator-apps/"
+  />
+  <LinkCard
+    title="3. Set Up Bitwarden (Password Vault)"
+    description="Create your encrypted vault, master passphrase, vault 2FA, and Core 4 accounts."
+    href="./concepts/bitwarden/"
+  />
+  <LinkCard
+    title="Google Account"
+    description="Lock down Gmail, Drive, and Photos—often the master key to your other accounts."
+    href="./guides/google-account/"
+  />
+  <LinkCard
+    title="Apple Account"
+    description="Protect iCloud, Find My, backups, and set up an Account Recovery Contact."
+    href="./guides/apple-account/"
+  />
+  <LinkCard
+    title="iPhone (iOS)"
+    description="Enable Stolen Device Protection, lock-screen privacy, and automatic updates."
+    href="./guides/iphone/"
+  />
+  <LinkCard
+    title="Android Phone"
+    description="Set up Theft Protection, Find My Device, Play Protect, and password autofill."
+    href="./guides/android/"
+  />
+  <LinkCard
+    title="macOS Computer"
+    description="Turn on FileVault disk encryption, Firewall, automatic updates, and backups."
+    href="./guides/macos/"
+  />
+  <LinkCard
+    title="Windows Computer"
+    description="Enable Device Encryption/BitLocker, Windows Security, updates, and recovery keys."
+    href="./guides/windows/"
+  />
+  <LinkCard
+    title="Printable Security Summary"
+    description="A simple one-page checklist to print or save as a PDF and track your review dates."
+    href="./guides/security-summary/"
+  />
+</CardGrid>
+
+## Optional Next Steps (Layer 2)
+
+Finished the core checklists above? Browse [Layer 2: Optional Additional Hardening](./hardening/) whenever you want extra, lower-priority privacy and security tweaks.
+
+## Understand the Concepts
+
+Want to understand *why* these steps matter? Read [Why Passwords Aren't Enough](./concepts/why-passwords-arent-enough/), [How Passkeys Work](./concepts/how-passkeys-work/), [Bitwarden Overview](./concepts/bitwarden/), or [Two-Factor Auth (2FA) Ranked](./concepts/two-factor-auth/).
