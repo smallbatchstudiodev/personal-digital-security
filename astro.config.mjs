@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://smallbatchstudio.dev',
+  base: '/personal-digital-security',
   integrations: [
     starlight({
       title: 'Personal Digital Security',

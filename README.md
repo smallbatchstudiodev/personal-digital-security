@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:4321/` in your browser.
+Open `http://localhost:4321/personal-digital-security/` in your browser.
 
 ## Build & Preview Production Site
 
@@ -33,7 +33,7 @@ npm run preview
 2. When ready to go public, change the repository visibility to **Public** in GitHub Settings.
 3. Under **Settings → Pages**, set **Source** to **GitHub Actions** and set **Custom domain** to `smallbatchstudio.dev` (then check **Enforce HTTPS** once provisioned).
 4. *(Optional, recommended)* **Verify your custom domain** in your GitHub Account/Organization **Settings → Pages → Verified domains** (adds a DNS `TXT` record at Porkbun to prevent anyone else from claiming your domain on GitHub Pages).
-5. The workflow in `.github/workflows/deploy.yml` will automatically build and publish the site to `https://smallbatchstudio.dev/`.
+5. The workflow in `.github/workflows/deploy.yml` will automatically build and publish the site to `https://smallbatchstudio.dev/personal-digital-security/`.
 
 ## Adding or Updating a Guide
 
