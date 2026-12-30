@@ -9,6 +9,21 @@ export default defineConfig({
       title: 'Personal Digital Security',
       description:
         'A plain-language, layered self-help guide to securing your personal accounts and devices.',
+      head: [
+        {
+          tag: 'script',
+          attrs: {
+            async: true,
+            src: 'https://www.googletagmanager.com/gtm.js?id=GTM-PG7VHF5H',
+          },
+        },
+        {
+          tag: 'script',
+          content: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+        },
+      ],
       editLink: {
         baseUrl:
           'https://github.com/smallbatchstudiodev/personal-digital-security/edit/main/',
