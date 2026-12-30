@@ -15,6 +15,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <Default><slot /></Default>
 
+<p class="pds-support-footer pds-no-print">
+  <span>Small Batch Studio</span>
+  <span aria-hidden="true">&middot;</span>
+  <a href="https://ko-fi.com/smallbatchstudiodev" rel="noopener noreferrer" target="_blank">Support on Ko-fi</a>
+</p>
+
 <script>
   async function renderMermaidDiagrams() {
     const codeBlocks = document.querySelectorAll<HTMLPreElement>(
